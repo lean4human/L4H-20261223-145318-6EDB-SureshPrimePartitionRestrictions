@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "9d4a667be7286944ff568e9df73bc509afd0d6773c80dd57bc9168480f54a942",
-      "source": {
-        "revision": "4293c9ef30a5d823c20c9ebb63f3f7b5e5057243",
-        "path": "README.md",
-        "sha256": "ffea0ec0424e180a8cd432f6973a5caf18a3308a01865f33408565f2339d6cb1",
-        "authors": [
-          "Akash Suresh"
-        ],
-        "locator": "OEIS A401145, revision eleven, lines five to seven and nine. Restrictions on each partition and comparison with A057562.",
-        "prior_credit": "Akash Suresh gives these restrictions in OEIS A401145. The comparison count is Leroy Quet’s A057562."
-      },
       "reading": {
         "en": {
           "statement": "Let $n$ be a positive integer. For each unordered partition of $n$ into distinct positive integers, let $P$ be the product of its parts. Write $a(n)$ for the number of such partitions with $n+P$ prime.\n\nFor every partition into distinct parts, if an integer $d>1$ divides both $n$ and $P$, it divides $n+P$ and is strictly smaller than that sum, which is therefore composite. Every part of a counted partition is coprime to $n$. If $n$ is even, every counted partition has an even number of parts, all odd. If $n>1$ is odd, every counted partition has at least one even part.\n\nLet $b(n)$ count all unordered partitions of $n$ into positive integers coprime to $n$, allowing repetitions. Then $a(n)\\le b(n)$.",
@@ -35,7 +23,43 @@
           "title": "各部分之积加上原数为素数时的互素条件与奇偶限制",
           "value": "这些限制适用于每个分拆。最后一个不等式把计数与允许重复部分的互素分拆数作比较。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The odd case excludes one. The upper bound uses every partition into parts coprime to the input, without a distinctness requirement.",
+        "correspondence": {
+          "conclusion": "A nontrivial common divisor obstructs primality, counted partitions obey both restrictions and their count satisfies the comparison bound.",
+          "correspondence": "The distincts filter imposes uniqueness of parts. The restricted filter on the right only tests coprimality. The cardinality in the parity clause counts parts. The odd case excludes one. The upper bound uses every partition into parts coprime to the input, without a distinctness requirement.",
+          "definitions": "All inputs are positive integers. Order is ignored. Every part is positive and used once in a distinct partition.",
+          "hypotheses": "The divisor clause applies to every distinct partition. The parity and coprimality restrictions assume primality.",
+          "reviewer": "site-review-yE7NAB2IWS1jSiLZSSSdrNbShWF9dLVznsDE_gEZuXg",
+          "scope": "The odd case excludes one. The upper bound uses every partition into parts coprime to the input, without a distinctness requirement.",
+          "source_statement": "Let $n$ be a positive integer. For each unordered partition of $n$ into distinct positive integers, let $P$ be the product of its parts. Write $a(n)$ for the number of such partitions with $n+P$ prime.\n\nFor every partition into distinct parts, if an integer $d>1$ divides both $n$ and $P$, it divides $n+P$ and is strictly smaller than that sum, which is therefore composite. Every part of a counted partition is coprime to $n$. If $n$ is even, every counted partition has an even number of parts, all odd. If $n>1$ is odd, every counted partition has at least one even part.\n\nLet $b(n)$ count all unordered partitions of $n$ into positive integers coprime to $n$, allowing repetitions. Then $a(n)\\le b(n)$."
+        },
+        "dependencies": "Mathlib natural number partitions, finite sets, multiset products, list operations, divisibility, parity and primality.",
+        "domains": "All inputs are positive integers. Order is ignored. Every part is positive and used once in a distinct partition.",
+        "evidence": {
+          "audit_sha256": "c9060941a86c411219eb8e71523701de1bd90b04aa848d4828114a17d088acbe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9002c4d35cce6c3f29e77bcab4448e36c23bec0d8d0a869fc22d83fe673ff4e9"
+        },
+        "nonvacuity": "At four the parts one and three give seven. At three the parts one and two give five.",
+        "preparer": "site-publication-4293c9ef30a5d823c20c9ebb63f3f7b5e5057243",
+        "reviewer": "site-review-yE7NAB2IWS1jSiLZSSSdrNbShWF9dLVznsDE_gEZuXg",
+        "source_sha256": "ffea0ec0424e180a8cd432f6973a5caf18a3308a01865f33408565f2339d6cb1",
+        "target_digest": "9d4a667be7286944ff568e9df73bc509afd0d6773c80dd57bc9168480f54a942"
+      },
+      "source": {
+        "authors": [
+          "Akash Suresh"
+        ],
+        "locator": "OEIS A401145, revision eleven, lines five to seven and nine. Restrictions on each partition and comparison with A057562.",
+        "path": "README.md",
+        "prior_credit": "Akash Suresh gives these restrictions in OEIS A401145. The comparison count is Leroy Quet’s A057562.",
+        "revision": "4293c9ef30a5d823c20c9ebb63f3f7b5e5057243",
+        "sha256": "ffea0ec0424e180a8cd432f6973a5caf18a3308a01865f33408565f2339d6cb1"
+      },
+      "state": "ready",
+      "target_digest": "9d4a667be7286944ff568e9df73bc509afd0d6773c80dd57bc9168480f54a942"
     }
   }
 }
