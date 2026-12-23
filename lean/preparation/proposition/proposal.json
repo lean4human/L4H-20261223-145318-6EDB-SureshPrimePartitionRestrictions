@@ -1,0 +1,147 @@
+{
+  "clauses": [
+    {
+      "excerpt": "partitions of n into distinct parts",
+      "id": "parts",
+      "lean_fragment": "Nat.Partition.distincts n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of partitions",
+      "id": "count",
+      "lean_fragment": "sureshCount (n : ℕ) : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n plus the product of the parts is prime",
+      "id": "prime",
+      "lean_fragment": "Nat.Prime (n + p.parts.prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of partitions",
+      "id": "total",
+      "lean_fragment": "p.parts.prod)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d > 1 divides both n and the product of the parts",
+      "id": "factor",
+      "lean_fragment": "1 < d → d ∣ n → d ∣ p.parts.prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d divides n + product",
+      "id": "divides",
+      "lean_fragment": "d ∣ n + p.parts.prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "which exceeds d",
+      "id": "smaller",
+      "lean_fragment": "d < n + p.parts.prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is composite",
+      "id": "composite",
+      "lean_fragment": "¬ Nat.Prime (n + p.parts.prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all relatively prime to n",
+      "id": "coprime",
+      "lean_fragment": "∀ x ∈ p.parts, Nat.Coprime x n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For even n",
+      "id": "even",
+      "lean_fragment": "Even n → (∀ x ∈ p.parts, Odd x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an even number of them",
+      "id": "length",
+      "lean_fragment": "Even p.parts.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For odd n > 1",
+      "id": "odd",
+      "lean_fragment": "Odd n → 1 < n → ∃ x ∈ p.parts, Even x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) <= A057562(n)",
+      "id": "bound",
+      "lean_fragment": "sureshCount n ≤ (Nat.Partition.restricted n (fun x => Nat.Coprime x n)).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4293c9ef30a5d823c20c9ebb63f3f7b5e5057243",
+  "reading": {
+    "en": {
+      "contribution": "The restrictions apply to individual partitions. The last comparison bounds the count even when repeated parts are allowed on the right.",
+      "credit": "Akash Suresh gives these restrictions in OEIS A401145. The comparison count is Leroy Quet’s A057562.",
+      "motivation": "Which partitions can be ruled out just by examining their parts?",
+      "statement": "Let $n$ be a positive integer. For each unordered partition of $n$ into distinct positive integers, let $P$ be the product of its parts. Write $a(n)$ for the number of such partitions with $n+P$ prime.\n\nFor every partition into distinct parts, if an integer $d>1$ divides both $n$ and $P$, it divides $n+P$ and is strictly smaller than that sum, which is therefore composite. Every part of a counted partition is coprime to $n$. If $n$ is even, every counted partition has an even number of parts, all odd. If $n>1$ is odd, every counted partition has at least one even part.\n\nLet $b(n)$ count all unordered partitions of $n$ into positive integers coprime to $n$, allowing repetitions. Then $a(n)\\le b(n)$.",
+      "title": "Coprimality and parity restrictions for partitions with prime sum plus product"
+    },
+    "zh": {
+      "contribution": "这些限制适用于每个分拆。最后一个不等式把计数与允许重复部分的互素分拆数作比较。",
+      "credit": "Akash Suresh 在 OEIS A401145 中给出这些限制。用于比较的计数来自 Leroy Quet 的 A057562。",
+      "motivation": "只看分拆的各个部分，可以排除哪些分拆？",
+      "statement": "把正整数 $n$ 分拆成若干互不相同的正整数，不计次序。设各部分之积为 $P$，记使 $n+P$ 为素数的分拆数为 $a(n)$。\n\n对任一这样的分拆，若整数 $d>1$ 同时整除 $n$ 和 $P$，则它整除 $n+P$ 且严格小于这个和，故该和为合数。每个计入 $a(n)$ 的分拆的各部分都与 $n$ 互素。若 $n$ 为偶数，每个计入的分拆都由偶数个奇数组成。若 $n>1$ 为奇数，每个计入的分拆都至少含一个偶数。\n\n令 $b(n)$ 为把 $n$ 分拆成与 $n$ 互素的正整数的方式数，允许重复，不计次序。则 $a(n)\\le b(n)$。",
+      "title": "各部分之积加上原数为素数时的互素条件与奇偶限制"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-145318-6EDB-SureshPrimePartitionRestrictions",
+  "review_scope": {
+    "boundary_cases": "The odd case excludes one. The upper bound uses every partition into parts coprime to the input, without a distinctness requirement.",
+    "correspondence": {
+      "conclusion": "A nontrivial common divisor obstructs primality, counted partitions obey both restrictions and their count satisfies the comparison bound.",
+      "correspondence": "The distincts filter imposes uniqueness of parts. The restricted filter on the right only tests coprimality. The cardinality in the parity clause counts parts. The odd case excludes one. The upper bound uses every partition into parts coprime to the input, without a distinctness requirement.",
+      "definitions": "All inputs are positive integers. Order is ignored. Every part is positive and used once in a distinct partition.",
+      "hypotheses": "The divisor clause applies to every distinct partition. The parity and coprimality restrictions assume primality.",
+      "reviewer": "site-review-yE7NAB2IWS1jSiLZSSSdrNbShWF9dLVznsDE_gEZuXg",
+      "scope": "The odd case excludes one. The upper bound uses every partition into parts coprime to the input, without a distinctness requirement.",
+      "source_statement": "Let $n$ be a positive integer. For each unordered partition of $n$ into distinct positive integers, let $P$ be the product of its parts. Write $a(n)$ for the number of such partitions with $n+P$ prime.\n\nFor every partition into distinct parts, if an integer $d>1$ divides both $n$ and $P$, it divides $n+P$ and is strictly smaller than that sum, which is therefore composite. Every part of a counted partition is coprime to $n$. If $n$ is even, every counted partition has an even number of parts, all odd. If $n>1$ is odd, every counted partition has at least one even part.\n\nLet $b(n)$ count all unordered partitions of $n$ into positive integers coprime to $n$, allowing repetitions. Then $a(n)\\le b(n)$."
+    },
+    "dependencies": "Mathlib natural number partitions, finite sets, multiset products, list operations, divisibility, parity and primality.",
+    "domains": "All inputs are positive integers. Order is ignored. Every part is positive and used once in a distinct partition.",
+    "nonvacuity": "At four the parts one and three give seven. At three the parts one and two give five.",
+    "preparer": "site-publication-4293c9ef30a5d823c20c9ebb63f3f7b5e5057243",
+    "reviewer": "site-review-yE7NAB2IWS1jSiLZSSSdrNbShWF9dLVznsDE_gEZuXg",
+    "source_sha256": "ffea0ec0424e180a8cd432f6973a5caf18a3308a01865f33408565f2339d6cb1",
+    "target_digest": "9d4a667be7286944ff568e9df73bc509afd0d6773c80dd57bc9168480f54a942"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Akash Suresh"
+    ],
+    "locator": "OEIS A401145, revision eleven, lines five to seven and nine. Restrictions on each partition and comparison with A057562.",
+    "path": "README.md",
+    "prior_credit": "Akash Suresh gives these restrictions in OEIS A401145. The comparison count is Leroy Quet’s A057562.",
+    "revision": "4293c9ef30a5d823c20c9ebb63f3f7b5e5057243",
+    "sha256": "ffea0ec0424e180a8cd432f6973a5caf18a3308a01865f33408565f2339d6cb1"
+  },
+  "source_digest": "ffea0ec0424e180a8cd432f6973a5caf18a3308a01865f33408565f2339d6cb1",
+  "sources": {
+    "README.md": {
+      "sha256": "ffea0ec0424e180a8cd432f6973a5caf18a3308a01865f33408565f2339d6cb1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib.Data.Nat.Prime.Basic\n\nnoncomputable def sureshCount (n : ℕ) : ℕ :=\n  ((Nat.Partition.distincts n).filter fun p => Nat.Prime (n + p.parts.prod)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (∀ p ∈ Nat.Partition.distincts n,\n      (∀ d : ℕ, 1 < d → d ∣ n → d ∣ p.parts.prod →\n        d ∣ n + p.parts.prod ∧ d < n + p.parts.prod ∧ ¬ Nat.Prime (n + p.parts.prod)) ∧\n      (Nat.Prime (n + p.parts.prod) →\n        (∀ x ∈ p.parts, Nat.Coprime x n) ∧\n        (Even n → (∀ x ∈ p.parts, Odd x) ∧ Even p.parts.card) ∧\n        (Odd n → 1 < n → ∃ x ∈ p.parts, Even x))) ∧\n    sureshCount n ≤ (Nat.Partition.restricted n (fun x => Nat.Coprime x n)).card\n",
+    "state": "preparing",
+    "target_digest": "9d4a667be7286944ff568e9df73bc509afd0d6773c80dd57bc9168480f54a942"
+  },
+  "target_id": "proposition"
+}
