@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-145318-6EDB-SureshPrimePartitionRestrictions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "9d4a667be7286944ff568e9df73bc509afd0d6773c80dd57bc9168480f54a942",
+      "source": {
+        "revision": "4293c9ef30a5d823c20c9ebb63f3f7b5e5057243",
+        "path": "README.md",
+        "sha256": "ffea0ec0424e180a8cd432f6973a5caf18a3308a01865f33408565f2339d6cb1",
+        "authors": [
+          "Akash Suresh"
+        ],
+        "locator": "OEIS A401145, revision eleven, lines five to seven and nine. Restrictions on each partition and comparison with A057562.",
+        "prior_credit": "Akash Suresh gives these restrictions in OEIS A401145. The comparison count is Leroy Quet’s A057562."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer. For each unordered partition of $n$ into distinct positive integers, let $P$ be the product of its parts. Write $a(n)$ for the number of such partitions with $n+P$ prime.\n\nFor every partition into distinct parts, if an integer $d>1$ divides both $n$ and $P$, it divides $n+P$ and is strictly smaller than that sum, which is therefore composite. Every part of a counted partition is coprime to $n$. If $n$ is even, every counted partition has an even number of parts, all odd. If $n>1$ is odd, every counted partition has at least one even part.\n\nLet $b(n)$ count all unordered partitions of $n$ into positive integers coprime to $n$, allowing repetitions. Then $a(n)\\le b(n)$.",
+          "title": "Coprimality and parity restrictions for partitions with prime sum plus product",
+          "value": "The restrictions apply to individual partitions. The last comparison bounds the count even when repeated parts are allowed on the right."
+        },
+        "zh": {
+          "statement": "把正整数 $n$ 分拆成若干互不相同的正整数，不计次序。设各部分之积为 $P$，记使 $n+P$ 为素数的分拆数为 $a(n)$。\n\n对任一这样的分拆，若整数 $d>1$ 同时整除 $n$ 和 $P$，则它整除 $n+P$ 且严格小于这个和，故该和为合数。每个计入 $a(n)$ 的分拆的各部分都与 $n$ 互素。若 $n$ 为偶数，每个计入的分拆都由偶数个奇数组成。若 $n>1$ 为奇数，每个计入的分拆都至少含一个偶数。\n\n令 $b(n)$ 为把 $n$ 分拆成与 $n$ 互素的正整数的方式数，允许重复，不计次序。则 $a(n)\\le b(n)$。",
+          "title": "各部分之积加上原数为素数时的互素条件与奇偶限制",
+          "value": "这些限制适用于每个分拆。最后一个不等式把计数与允许重复部分的互素分拆数作比较。"
+        }
+      }
+    }
+  }
 }
